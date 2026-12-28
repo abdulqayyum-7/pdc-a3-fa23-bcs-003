@@ -42,3 +42,5 @@ sudo k3s kubectl get nodes,pods,svc,pvc -n pdc -o wide
 ```
 
 The assignment's `make_access.sh` is intended to run on the master once the checker is deployed. Keep its generated `access.txt` private and out of version control.
+
+For the current AWS Free-plan deployment, the image is built locally on both k3s nodes with the Docker Hub assignment tag and imported into each node's containerd. The Kubernetes manifests use imagePullPolicy: Never for that local deployment. Publishing a public Docker Hub image requires the student's Docker Hub login.
